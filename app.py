@@ -55,7 +55,7 @@ DEFAULT_TARGET_LANGUAGES = ["english", "chinese", "spanish"]
 
 
 def parse_required_languages(raw: str) -> list[str]:
-    """'번역필요언어' 셀 값(예: 영어+아랍어, 영어+일어+중국어)을 언어 키 리스트로 변환."""
+    """'번역필요언어' 셀 값(예: 영어+아랍어, 영어+독일어)을 언어 키 리스트로 변환. 정확히 같은 단어만 매칭(부분 문자열 제거)."""
     if not raw or not safe_text(raw):
         return DEFAULT_TARGET_LANGUAGES.copy()
     text = safe_text(raw).replace(" ", "")
@@ -66,7 +66,7 @@ def parse_required_languages(raw: str) -> list[str]:
         if not part:
             continue
         for kor, key in LANGUAGE_MAPPING.items():
-            if kor in part or part in kor:
+            if part == kor:
                 if key not in seen:
                     seen.add(key)
                     result.append(key)
